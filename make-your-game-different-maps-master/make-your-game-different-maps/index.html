@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Flappy Bird - 60 FPS Edition</title>
+    <link rel="stylesheet" href="style.css" id="theme-link">
+</head>
+<body>
+    <div id="game-container">
+        <div id="intro-story">Пепе ищет своё тело...</div>
+        <div id="ui">
+            <div class="stats">
+                <span>🏆 <span id="score-val">0</span></span>
+                <span>❤️ <span id="lives-val">1</span></span>
+                <span>⏱️ <span id="timer-val">00:00</span></span>
+            </div>
+        </div>
+
+        <div id="bird">
+            <img src="feels-oh-wait.gif" id="bird-img" alt="bird">
+        </div>
+
+        <div id="pepe-body" class="hidden">
+            <img src="oie_p7q4KY5wmQls.png" alt="body">
+        </div>
+        <div id="win-screen" class="hidden">
+            <div class="win-content">
+                <h1>WIN!</h1>
+                <p>Ураааа! Пепе нашел своё тело!!!</p>
+                <button id="btn-restart-win">Играть снова</button>
+            </div>
+        </div>
+        <div id="menu">
+            <h2 id="menu-title">FLAPPY PEACH</h2>
+            
+            <div id="highscore-area">
+                🏆 Рекорд: <span id="highscore-val">0</span> | <span id="highscore-name">-</span>
+            </div>
+        
+            <div id="congrats-area" class="hidden">
+                <p id="congrats-msg"></p>
+            </div>
+
+            <div id="input-area">
+                <input type="text" id="player-name" placeholder="Ваш ник" maxlength="12">
+            </div>
+
+            <div id="difficulty-area">
+                <p class="difficulty-label">Сложность</p>
+                <div class="difficulty-buttons">
+                    <button class="diff-btn active" data-diff="easy">😊 Easy</button>
+                    <button class="diff-btn" data-diff="medium">😤 Medium</button>
+                    <button class="diff-btn" data-diff="hard">💀 Hard</button>
+                </div>
+            </div>
+
+            <div id="leaderboard-container" class="hidden">
+                <table id="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Name</th>
+                            <th>Score</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body"></tbody>
+                </table>
+                <div class="pagination">
+                    <button id="prev-page">←</button>
+                    <span id="page-info">Page 1/1</span>
+                    <button id="next-page">→</button>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button id="btn-start">Start Game</button>
+                <button id="btn-show-scores">Leaderboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

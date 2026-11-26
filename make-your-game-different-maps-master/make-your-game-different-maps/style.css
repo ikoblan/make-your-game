@@ -1,0 +1,203 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background: #222;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  user-select: none;
+  transition: background 1.0s ease, color 1.0s ease, border-color 1.0s ease;
+}
+
+#game-container {
+  width: 70vh;
+  height: 600px;
+  background: #70c5ce;
+  position: relative;
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  transition: background 1.0s ease, color 1.0s ease, border-color 1.0s ease;
+}
+#bird img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Сохранит пропорции гифки */
+}
+#bird {
+    position: absolute;
+    left: 50px;
+    top: 300px;
+    will-change: transform;
+    width: 35px;
+    height: 35px;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 32px;
+    line-height: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 2px; 
+}
+
+.pipe {
+  position: absolute;
+  width: 60px;
+  background: #73bf2e;
+  border: 2px solid #000;
+  will-change: transform;
+  border-radius: 4px;
+  transition: background 1.0s ease, color 1.0s ease, border-color 1.0s ease;
+}
+
+#ui {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  z-index: 10;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+  transition: background 1.0s ease, color 1.0s ease, border-color 1.0s ease;
+}
+
+#menu {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  z-index: 20;
+  backdrop-filter: blur(2px);
+  transition: background 1.0s ease, color 1.0s ease, border-color 1.0s ease;
+}
+
+#input-area { margin: 10px 0; }
+#input-area input {
+  padding: 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  text-align: center;
+  width: 200px;
+  outline: none;
+}
+
+#highscore-area {
+  margin: 10px 0 15px;
+  font-size: 15px;
+  color: #ffd700;
+  font-weight: bold;
+}
+
+.hint {
+  font-size: 12px;
+  color: #aaa;
+  margin: 5px 0 15px;
+}
+
+.btn-group { display: flex; gap: 10px; }
+
+button {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+button:hover { background: #e0e0e0; transform: scale(1.05); }
+button:active { transform: scale(0.95); }
+
+.hidden { display: none !important; }
+
+#intro-story {
+    position: absolute;
+    top: 20%;
+    width: 100%;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 18px;
+    font-style: italic;
+    z-index: 5;
+    pointer-events: none;
+    animation: fadeOutStory 5s forwards; /* Текст исчезнет через 5 секунд */
+}
+
+@keyframes fadeOutStory {
+    0% { opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+#difficulty-area {
+    margin: 8px 0 12px;
+    text-align: center;
+}
+
+.difficulty-label {
+    color: #ccc;
+    font-size: 13px;
+    margin: 0 0 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.difficulty-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.diff-btn {
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: bold;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.diff-btn:hover {
+    background: rgba(255,255,255,0.3);
+    transform: scale(1.05);
+}
+
+.diff-btn.active[data-diff="easy"] {
+    background: #4caf50;
+    border-color: #81c784;
+    color: white;
+}
+
+.diff-btn.active[data-diff="medium"] {
+    background: #ff9800;
+    border-color: #ffb74d;
+    color: white;
+}
+
+.diff-btn.active[data-diff="hard"] {
+    background: #f44336;
+    border-color: #e57373;
+    color: white;
+    animation: hardPulse 0.5s infinite alternate;
+}
+
+@keyframes hardPulse {
+    from { box-shadow: 0 0 5px rgba(244,67,54,0.5); }
+    to { box-shadow: 0 0 15px rgba(244,67,54,1); }
+}
